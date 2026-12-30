@@ -79,5 +79,5 @@ afficher()</script>
   <script>p1.textContent=5000;p2.textContent=6000;p3.textContent=10000;p4.textContent=4000;function envoyer(){alert('Demande recue !')}</script>
 <script>
 document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('assistant'))b.onclick=()=>{let t='Bonjour, bienvenue chez FasoVeille. Pour un garde de jour, 5000 francs. De nuit, 6000 francs. Pour 24 heures, 10000 francs. Remplissez le formulaire ci-dessous.';let u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';speechSynthesis.speak(u);}});
-</script></body>
+</script><script>function envoyer(){let i=document.querySelectorAll('#famille input');let s=document.querySelector('#famille select');if(!i[0].value||!i[2].value){alert('Remplis le nom et le téléphone');return}let t='Bonjour FasoVeille, je suis '+i[0].value+'. Lieu : '+i[1].value+'. Téléphone : '+i[2].value+'. Formule : '+(s?s.value:'');location.href='https://wa.me/22669467012?text='+encodeURIComponent(t)}</script></body>
 </html>
