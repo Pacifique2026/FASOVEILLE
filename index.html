@@ -76,5 +76,6 @@ function sauver(){prix=[1,2,3,4].map(i=>+document.getElementById('a'+i).value);l
 function voir(id){document.querySelectorAll('.ecran').forEach(e=>e.classList.remove('actif'));document.getElementById(id).classList.add('actif')}
 function envoyer(){let i=document.querySelectorAll('#famille input');if(!i[0].value||!i[2].value){alert('Remplis le nom et le téléphone');return}alert('Demande envoyée ! Merci '+i[0].value+', FasoVeille te rappellera au '+i[2].value)}();
 afficher()</script>
+  <script>p1.textContent=5000;p2.textContent=6000;p3.textContent=10000;p4.textContent=4000;function envoyer(){alert('Demande recue !')}</script>
 </body>
 </html>
