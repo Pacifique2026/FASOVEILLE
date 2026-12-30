@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FasoVeille</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f7f4;color:#123}
+header{background:#064e3b;color:white;text-align:center;padding:20px}
+h1{margin:0}.croix{color:red}
+main{padding:16px;max-width:520px;margin:auto}
+.carte{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0002}
+button{background:#064e3b;color:white;border:0;border-radius:12px;padding:14px;width:100%;margin:6px 0;font-size:16px}
+.or{background:#c9a227;color:#123}.rouge{background:#c62828}
+nav{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px}
+nav button{font-size:13px;padding:10px 4px}
+input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}
+.ecran{display:none}.actif{display:block}
+</style>
+</head>
+<body>
+<header><h1>FasoVeille <span class="croix">✚</span></h1>
+<p>Nous veillons quand vous ne pouvez pas.</p></header>
+<main>
+<nav>
+<button onclick="voir('famille')">Famille</button>
+<button onclick="voir('garde')">Garde</button>
+<button onclick="voir('valeurs')">Valeurs</button>
+<button onclick="voir('admin')">Admin</button>
+</nav>
+
+<section id="famille" class="ecran actif">
+<div class="carte"><h2>Demander un garde</h2>
+<p>Garde de jour hôpital 12h : <b id="p1"></b> FCFA</p>
+<p>Garde de nuit hôpital 12h : <b id="p2"></b> FCFA</p>
+<p>Garde 24h hôpital : <b id="p3"></b> FCFA</p>
+<p>Domicile journée : <b id="p4"></b> FCFA</p>
+<input placeholder="Nom de la famille">
+<input placeholder="Hôpital ou quartier">
+<input placeholder="Téléphone">
+<button>Envoyer ma demande</button>
+<button class="or">🎙 Parler à l'assistant IA</button></div>
+</section>
+
+<section id="garde" class="ecran">
+<div class="carte"><h2>Ma mission</h2>
+<p>CHU Yalgado, garde de nuit 19h à 7h</p>
+<button>Je suis arrivé</button>
+<button class="or">🎙 Dicter mon compte-rendu</button>
+<button class="rouge">Alerter la famille</button></div>
+</section>
+
+<section id="valeurs" class="ecran">
+<div class="carte"><h2>Nos Valeurs</h2>
+<p>Inspirés par Saint Camille de Lellis, nous restons au chevet des malades comme auprès d'un proche.</p>
+<p><b>Présence</b> : ne jamais laisser un malade seul</p>
+<p><b>Dignité</b> : respecter chaque personne</p>
+<p><b>Compassion</b> : écouter et rassurer</p>
+<p><b>Fiabilité</b> : être là, à l'heure, chaque fois</p></div>
+</section>
+
+<section id="admin" class="ecran">
+<div class="carte"><h2>FasoVeille Admin</h2>
+<p>Contrôle total : modifie les prix, ils changent partout.</p>
+<label>Jour hôpital</label><input id="a1" type="number">
+<label>Nuit hôpital</label><input id="a2" type="number">
+<label>24h hôpital</label><input id="a3" type="number">
+<label>Domicile</label><input id="a4" type="number">
+<button onclick="sauver()">Enregistrer les tarifs</button></div>
+</section>
+</main>
+<script>
+let prix=JSON.parse(localStorage.getItem('fasoveille')||'[5000,6000,10000,5000]');
+function afficher(){prix.forEach((p,i)=>{document.getElementById('p'+(i+1)).textContent=p.toLocaleString();document.getElementById('a'+(i+1)).value=p})}
+function sauver(){prix=[1,2,3,4].map(i=>+document.getElementById('a'+i).value);localStorage.setItem('fasoveille',JSON.stringify(prix));afficher();alert('Tarifs enregistrés')}
+function voir(id){document.querySelectorAll('.ecran').forEach(e=>e.classList.remove('actif'));document.getElementById(id).classList.add('actif')}
+afficher();
+</script>
+</body>
+</html>
