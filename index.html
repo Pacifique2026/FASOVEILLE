@@ -38,7 +38,7 @@ input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #
 <input placeholder="Nom de la famille">
 <input placeholder="Hôpital ou quartier">
 <input placeholder="Téléphone">
-<button>Envoyer ma demande</button>
+<button onclick="envoyer()">Envoyer ma demande</button>
 <button class="or">🎙 Parler à l'assistant IA</button></div>
 </section>
 
@@ -74,7 +74,7 @@ let prix=JSON.parse(localStorage.getItem('fasoveille')||'[5000,6000,10000,5000]'
 function afficher(){prix.forEach((p,i)=>{document.getElementById('p'+(i+1)).textContent=p.toLocaleString();document.getElementById('a'+(i+1)).value=p})}
 function sauver(){prix=[1,2,3,4].map(i=>+document.getElementById('a'+i).value);localStorage.setItem('fasoveille',JSON.stringify(prix));afficher();alert('Tarifs enregistrés')}
 function voir(id){document.querySelectorAll('.ecran').forEach(e=>e.classList.remove('actif'));document.getElementById(id).classList.add('actif')}
-afficher();
-</script>
+function envoyer(){let i=document.querySelectorAll('#famille input');if(!i[0].value||!i[2].value){alert('Remplis le nom et le téléphone');return}alert('Demande envoyée ! Merci '+i[0].value+', FasoVeille te rappellera au '+i[2].value)}();
+afficher()</script>
 </body>
 </html>
