@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FasoVeille Famille</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#17202a}
+header{background:#0b6e4f;color:#fff;padding:18px;text-align:center}
+header h1{margin:0;font-size:26px} header p{margin:5px 0 0}
+nav{display:flex;background:#fff;position:sticky;top:0;box-shadow:0 2px 6px #0002}
+nav button{flex:1;border:0;background:#fff;padding:13px 2px;font-weight:bold}
+nav button.on{color:#0b6e4f;border-bottom:4px solid #0b6e4f}
+main{padding:16px;max-width:650px;margin:auto}
+section{display:none}.show{display:block}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001}
+.prix{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #eee}
+label{display:block;font-weight:bold;margin:13px 0 5px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #bbb;border-radius:9px;font-size:16px}
+.btn{width:100%;border:0;border-radius:10px;padding:14px;margin-top:16px;background:#0b6e4f;color:#fff;font-size:17px;font-weight:bold}
+.alt{background:#e67e22}.info{background:#eaf5ef;border-radius:10px;padding:12px}
+a{color:#0b6e4f;font-weight:bold}
+</style>
+</head>
+<body>
+<header><h1>FasoVeille Famille</h1><p>Un garde de confiance auprès de votre proche</p></header>
+<nav>
+<button class="on" onclick="voir('accueil',this)">Accueil</button>
+<button onclick="voir('demande',this)">Demander</button>
+<button onclick="voir('suivi',this)">Suivi</button>
+<button onclick="voir('messages',this)">Messages</button>
+<button onclick="voir('doleance',this)">Doléance</button>
+</nav>
+<main>
+<section id="accueil" class="show">
+<div class="card"><h2>Nos tarifs</h2>
+<div class="prix"><span>Journée à domicile</span><b id="p1"></b></div>
+<div class="prix"><span>Nuit à l'hôpital</span><b id="p2"></b></div>
+<div class="prix"><span>24h à l'hôpital</span><b id="p3"></b></div>
+<div class="prix"><span>Accompagnement</span><b id="p4"></b></div>
+<button class="btn" onclick="aller('demande')">Demander un garde</button></div>
+<div class="card"><h3>Vous êtes garde ou responsable ?</h3>
+<p><a href="garde.html">Entrer comme garde</a> · <a href="admin.html">Entrer comme Admin</a></p></div>
+</section>
+
+<section id="demande"><div class="card"><h2>Demander un garde</h2>
+<label>Nom de la famille</label><input id="famille">
+<label>Téléphone WhatsApp</label><input id="tel" type="tel">
+<label>Nom du patient</label><input id="patient">
+<label>Lieu</label><input id="lieu" placeholder="Hôpital ou quartier">
+<label>Prestation</label><select id="prestation">
+<option>Journée à domicile</option><option>Nuit à l'hôpital</option>
+<option>24h à l'hôpital</option><option>Accompagnement</option></select>
+<label>Date et heure</label><input id="date" type="datetime-local">
+<label>Précisions</label><textarea id="precisions"></textarea>
+<button class="btn" onclick="envoyerDemande()">Envoyer au responsable</button>
+<p id="resultat"></p></div></section>
+
+<section id="suivi"><div class="card"><h2>Suivi de mon dossier</h2>
+<div id="dossier" class="info">Aucune demande pour le moment.</div></div></section>
+
+<section id="messages"><div class="card"><h2>Messages avec le garde</h2>
+<div id="fil" class="info">Le garde affecté à votre patient apparaîtra ici après confirmation du responsable.</div>
+<label>Votre message</label><textarea id="msg"></textarea>
+<button class="btn" onclick="envoyerMessage()">Envoyer au garde</button></div></section>
+
+<section id="doleance"><div class="card"><h2>Doléance au responsable</h2>
+<label>Votre message</label><textarea id="dol" rows="6"></textarea>
+<button class="btn alt" onclick="envoyerDoleance()">Envoyer au responsable</button>
+<p id="dolOk"></p></div></section>
+</main>
+<script>
+const prix=JSON.parse(localStorage.getItem('fv_prix')||'[3000,4000,6000,2500]');
+prix.forEach((v,i)=>document.getElementById('p'+(i+1)).textContent=v.toLocaleString()+' F');
+function voir(id,b){document.querySelectorAll('section').forEach(s=>s.classList.remove('show'));
+document.getElementById(id).classList.add('show');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function aller(id){voir(id,document.querySelectorAll('nav button')[1])}
+function dossier(){return JSON.parse(localStorage.getItem('fv_dossier')||'null')}
+function afficher(){const d=dossier();if(d)document.getElementById('dossier').innerHTML=
+'<b>Dossier '+d.code+'</b><br>Patient : '+d.patient+'<br>Lieu : '+d.lieu+
+'<br>Prestation : '+d.prestation+'<br>État : <b>'+d.etat+'</b>'}
+function envoyerDemande(){const d={code:'FV-'+Date.now().toString().slice(-6),
+famille:famille.value,tel:tel.value,patient:patient.value,lieu:lieu.value,
+prestation:prestation.value,date:date.value,precisions:precisions.value,etat:'En attente du responsable'};
+localStorage.setItem('fv_dossier',JSON.stringify(d));afficher();
+resultat.innerHTML='Demande envoyée. Votre numéro de dossier : <b>'+d.code+'</b>'}
+function envoyerMessage(){const d=dossier();if(!d){alert('Faites d abord une demande');return}
+let m=JSON.parse(localStorage.getItem('fv_messages')||'[]');
+m.push({code:d.code,de:'Famille',texte:msg.value});localStorage.setItem('fv_messages',JSON.stringify(m));
+fil.innerHTML+='<p><b>Vous :</b> '+msg.value+'</p>';msg.value=''}
+function envoyerDoleance(){let d=JSON.parse(localStorage.getItem('fv_doleances')||'[]');
+d.push({texte:dol.value,date:new Date().toLocaleString()});
+localStorage.setItem('fv_doleances',JSON.stringify(d));dol.value='';
+dolOk.textContent='Doléance envoyée au responsable.'}
+afficher();
+</script>
+</body>
+</html>
