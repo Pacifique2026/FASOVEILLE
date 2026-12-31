@@ -1,4 +1,4 @@
-<script>addEventListener('load',()=>{let h=document.body.innerHTML;h=h.replaceAll("Jour à l’hôpital (12h)","Journée à domicile").replaceAll("Domicile (journée)","24h à domicile").replaceAll("4 000 FCFA","8 000 FCFA");document.body.innerHTML=h});</script><!DOCTYPE html>
+<script>addEventListener('load',()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replaceAll("Garde de jour hôpital 12h","Journée à domicile").replaceAll("Garde de nuit hôpital 12h","Nuit à l’hôpital 12h").replaceAll("Garde 24h hôpital","24h à l’hôpital").replaceAll("Domicile journée","24h à domicile").replaceAll("4000","8000")}});</script><script>addEventListener('load',()=>{let h=document.body.innerHTML;h=h.replaceAll("Jour à l’hôpital (12h)","Journée à domicile").replaceAll("Domicile (journée)","24h à domicile").replaceAll("4 000 FCFA","8 000 FCFA");document.body.innerHTML=h});</script><!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
