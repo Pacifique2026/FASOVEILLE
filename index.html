@@ -92,3 +92,9 @@ b[0].onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent("Bonjour,
 b[2].onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent("ALERTE FasoVeille : je vous contacte au sujet de votre proche, merci de me rappeler rapidement."));
 b[1].onclick=()=>{let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Dictée non disponible sur ce navigateur");return;}let r=new R();r.lang='fr-FR';r.onresult=e=>{window.open('https://wa.me/?text='+encodeURIComponent("Compte-rendu FasoVeille : "+e.results[0][0].transcript));};r.start();};
 </script>
+<script>
+var boutonsFV=document.querySelectorAll('#garde button');
+boutonsFV[0].onclick=function(){location.href='https://api.whatsapp.com/send?text='+encodeURIComponent("Bonjour, je suis Pacifique de FasoVeille. Je suis bien arrivé, la garde commence. Je veille.")};
+boutonsFV[2].onclick=function(){location.href='https://api.whatsapp.com/send?text='+encodeURIComponent("ALERTE FasoVeille : merci de me rappeler rapidement au sujet de votre proche.")};
+boutonsFV[1].onclick=function(){var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Dictée non disponible");return;}var r=new R();r.lang='fr-FR';r.onresult=function(e){location.href='https://api.whatsapp.com/send?text='+encodeURIComponent("Compte-rendu FasoVeille : "+e.results[0][0].transcript)};r.start();};
+</script>
