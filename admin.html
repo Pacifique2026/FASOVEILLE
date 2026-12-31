@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FasoVeille Admin</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#17202a}
+header{background:#7b241c;color:#fff;padding:18px;text-align:center}
+header h1{margin:0;font-size:26px}header p{margin:5px 0 0}
+nav{display:flex;background:#fff;position:sticky;top:0;box-shadow:0 2px 6px #0002}
+nav button{flex:1;border:0;background:#fff;padding:13px 2px;font-weight:bold}
+nav button.on{color:#7b241c;border-bottom:4px solid #7b241c}
+main{padding:16px;max-width:650px;margin:auto}
+section{display:none}.show{display:block}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001}
+label{display:block;font-weight:bold;margin:13px 0 5px}
+input,textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #bbb;border-radius:9px;font-size:16px}
+.btn{width:100%;border:0;border-radius:10px;padding:14px;margin-top:12px;background:#0b6e4f;color:#fff;font-size:16px;font-weight:bold}
+.rouge{background:#c0392b}.orange{background:#e67e22}
+.info{background:#fdf2e9;border-radius:10px;padding:12px;line-height:1.6}
+a{color:#7b241c;font-weight:bold}
+</style>
+</head>
+<body>
+<header><h1>FasoVeille Admin</h1><p>Coordination du chef</p></header>
+<nav>
+<button class="on" onclick="voir('demandes',this)">Demandes</button>
+<button onclick="voir('rapports',this)">Rapports</button>
+<button onclick="voir('doleances',this)">Doléances</button>
+<button onclick="voir('prix',this)">Prix</button>
+</nav>
+<main>
+<section id="demandes" class="show"><div class="card"><h2>Demande reçue</h2>
+<div id="dossier" class="info">Aucune demande.</div>
+<label>Nom du garde à affecter</label><input id="garde" placeholder="Ex : Moussa">
+<label>Code du garde</label><input id="codeGarde" placeholder="Code que tu donnes au garde">
+<button class="btn" onclick="decider('Confirmée')">Confirmer et affecter le garde</button>
+<button class="btn rouge" onclick="decider('Refusée')">Refuser la demande</button>
+<p id="ok"></p></div>
+<div class="card"><p><a href="famille.html">Ouvrir Famille</a> · <a href="garde.html">Ouvrir Garde</a></p></div>
+</section>
+
+<section id="rapports"><div class="card"><h2>Rapports et messages</h2>
+<div id="rapportsListe" class="info">Aucun rapport pour le moment.</div></div></section>
+
+<section id="doleances"><div class="card"><h2>Doléances des familles</h2>
+<div id="dolListe" class="info">Aucune doléance.</div></div></section>
+
+<section id="prix"><div class="card"><h2>Modifier les prix</h2>
+<label>Journée à domicile</label><input id="p1" type="number">
+<label>Nuit à l'hôpital</label><input id="p2" type="number">
+<label>24h à l'hôpital</label><input id="p3" type="number">
+<label>24h à domicile (FCFA)</label><input id="prix4" type="number" placeholder="Ex : 5000"><button class="btn ok" onclick="sauver()">💾 Enregistrer les prix</button><p id="msgPrix"></p></div></section></main><script>function voir(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.remove('actif'));document.getElementById(id).classList.add('actif');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('actif'));btn.classList.add('actif')}function decider(btn,etat){let carte=btn.closest('.carte');let badge=carte.querySelector('.badge');badge.textContent=etat;badge.className='badge '+(etat=='Validée'?'ok':'ko');carte.querySelectorAll('.actions').forEach(a=>a.remove())}function sauver(){let prix=[...document.querySelectorAll('#prix input')].map(i=>i.value);localStorage.setItem('fasoveille_prix',JSON.stringify(prix));document.getElementById('msgPrix').textContent='✅ Prix enregistrés : '+prix.join(' / ')+' FCFA'}window.onload=function(){let p=JSON.parse(localStorage.getItem('fasoveille_prix')||'[]');document.querySelectorAll('#prix input').forEach((i,n)=>{if(p[n])i.value=p[n]})}</script></body></html>
