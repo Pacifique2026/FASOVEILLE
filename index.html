@@ -158,3 +158,13 @@ confianceFV.style.cssText='background:white;border-radius:16px;padding:16px;marg
 confianceFV.innerHTML='✅ Garde de jour et de nuit<br>✅ Compte-rendu envoyé sur WhatsApp<br>✅ Alerte immédiate en cas de problème<br>📍 Ouagadougou, hôpital et domicile';
 partageFV.after(confianceFV);
 </script>
+<script>
+var titreAdmin=[...document.querySelectorAll('*')].find(e=>e.children.length==0&&e.textContent.trim()=='FasoVeille Admin');
+var histoFV=document.createElement('div');
+histoFV.style.cssText='background:#eef6f1;border-radius:16px;padding:16px;margin-top:16px';
+histoFV.innerHTML='<h3>📒 Historique des gardes</h3><input id="hNom" placeholder="Nom du client" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><input id="hMontant" type="number" placeholder="Montant reçu (F)" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button onclick="ajouterHisto()" style="width:100%;padding:14px;background:#064e3b;color:white;border:none;border-radius:12px;font-size:16px">Ajouter la garde</button><div id="hListe" style="margin-top:12px;line-height:1.8"></div><b id="hTotal"></b>';
+titreAdmin.parentElement.appendChild(histoFV);
+function afficherHisto(){var h=JSON.parse(localStorage.getItem('fvHisto')||'[]');var t=0;document.getElementById('hListe').innerHTML=h.map(x=>{t+=x.m;return x.d+' : '+x.n+' : '+x.m.toLocaleString()+' F'}).join('<br>');document.getElementById('hTotal').textContent='Total gagné : '+t.toLocaleString()+' F';}
+function ajouterHisto(){var n=document.getElementById('hNom').value;var m=Number(document.getElementById('hMontant').value);if(!n||!m){alert('Remplis le nom et le montant');return;}var h=JSON.parse(localStorage.getItem('fvHisto')||'[]');h.push({d:new Date().toLocaleDateString('fr-FR'),n:n,m:m});localStorage.setItem('fvHisto',JSON.stringify(h));document.getElementById('hNom').value='';document.getElementById('hMontant').value='';afficherHisto();}
+afficherHisto();
+</script>
