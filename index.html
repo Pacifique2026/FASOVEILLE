@@ -29,11 +29,11 @@ input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #
 <button onclick="voir('admin')">Admin</button>
 </nav>
 
-<section id="famille" class="ecran actif">
-<div class="carte"><h2>Demander un garde</h2>
-<p>Garde de jour hôpital 12h : <b id="p1"></b> FCFA</p>
-<p>Garde de nuit hôpital 12h : <b id="p2"></b> FCFA</p>
-<p>Garde 24h hôpital : <b id="p3"></b> FCFA</p>
+< section  id = "famille"  class = "écran actif" >
+< div  class = "carte" > < h2 > Demander une garde </ h2 >
+< p > Garde de jour hôpital 12h : < b  id = "p1" > </ b > FCFA </ p >
+< p > Garde de nuit hôpital 12h : < b  id = "p2" > </ b > FCFA </ p >
+< p > Garde 24h hôpital : < b  id = "p3" > </ b > FCFA </ p >
 <p>Domicile journée : <b id="p4"></b> FCFA</p>
 <input placeholder="Nom de la famille">
 <input placeholder="Hôpital ou quartier">
@@ -122,4 +122,11 @@ document.getElementById('saveFV').onclick=function(){var n=champFV.value.replace
 boutonsFV[0].onclick=function(){envoyerFV("Bonjour, je suis Pacifique de FasoVeille. Je suis bien arrivé, la garde commence. Je veille.")};
 boutonsFV[2].onclick=function(){envoyerFV("ALERTE FasoVeille : merci de me rappeler rapidement au sujet de votre proche.")};
 boutonsFV[1].onclick=function(){function envoiCR(t){if(t)envoyerFV("Compte-rendu FasoVeille : "+t)}var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){envoiCR(prompt("Écris, ou dicte avec le micro du clavier :"));return;}var r=new R();r.lang='fr-FR';r.onstart=function(){boutonsFV[1].textContent="🎤 Je t'écoute... parle"};r.onresult=function(e){envoiCR(e.results[0][0].transcript)};r.onerror=function(e){boutonsFV[1].textContent="Dicter mon compte-rendu";envoiCR(prompt("Micro bloqué ("+e.error+"). Écris, ou dicte avec le micro du clavier :"))};r.start();};
+</script>
+<script>
+var finFV=document.createElement('button');
+finFV.textContent='🏁 Fin de garde';
+finFV.style.cssText='background:#128C7E;color:white;width:100%;padding:16px;font-size:18px;border:none;border-radius:12px;margin-top:12px';
+boutonsFV[2].parentNode.insertBefore(finFV,boutonsFV[2].nextSibling);
+finFV.onclick=function(){var d=new Date();var h=d.getHours();var m=d.getMinutes();if(m<10)m='0'+m;envoyerFV("Bonjour, c'est Pacifique de FasoVeille. Fin de garde à "+h+"h"+m+". Tout va bien, je vous laisse prendre le relais. Merci de votre confiance.")};
 </script>
