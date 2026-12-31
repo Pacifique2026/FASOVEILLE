@@ -188,3 +188,14 @@ if(c=='1992'){sessionStorage.setItem('fvAdmin','1');}
 else{e.stopPropagation();e.preventDefault();alert('Code incorrect');}
 }},true);
 </script>
+<script>
+var texteFV=document.documentElement.innerHTML;
+var numeroFV=(texteFV.match(/wa\.me\/(\d+)/)||texteFV.match(/phone=(\d+)/)||[])[1];
+if(numeroFV){
+var appelFV=document.createElement('a');
+appelFV.href='tel:+'+numeroFV;
+appelFV.textContent='📞 Appeler FasoVeille';
+appelFV.style.cssText='display:block;text-align:center;background:#b45309;color:white;padding:16px;border-radius:16px;margin-bottom:12px;font-size:18px;font-weight:bold;text-decoration:none';
+partageFV.after(appelFV);
+}
+</script>
