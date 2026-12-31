@@ -168,3 +168,10 @@ function afficherHisto(){var h=JSON.parse(localStorage.getItem('fvHisto')||'[]')
 function ajouterHisto(){var n=document.getElementById('hNom').value;var m=Number(document.getElementById('hMontant').value);if(!n||!m){alert('Remplis le nom et le montant');return;}var h=JSON.parse(localStorage.getItem('fvHisto')||'[]');h.push({d:new Date().toLocaleDateString('fr-FR'),n:n,m:m});localStorage.setItem('fvHisto',JSON.stringify(h));document.getElementById('hNom').value='';document.getElementById('hMontant').value='';afficherHisto();}
 afficherHisto();
 </script>
+<script>
+var effacerFV=document.createElement('button');
+effacerFV.textContent='🗑 Effacer tout l\'historique';
+effacerFV.style.cssText='width:100%;padding:12px;margin-top:12px;background:white;color:#b91c1c;border:1px solid #b91c1c;border-radius:12px';
+effacerFV.onclick=function(){if(confirm('Tout effacer ?')){localStorage.removeItem('fvHisto');afficherHisto();}};
+document.getElementById('hTotal').after(effacerFV);
+</script>
