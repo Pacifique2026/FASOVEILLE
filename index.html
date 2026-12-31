@@ -175,3 +175,8 @@ effacerFV.style.cssText='width:100%;padding:12px;margin-top:12px;background:whit
 effacerFV.onclick=function(){if(confirm('Tout effacer ?')){localStorage.removeItem('fvHisto');afficherHisto();}};
 document.getElementById('hTotal').after(effacerFV);
 </script>
+<script>
+var tarifsFV=[5000,6000,10000,4000];
+var casesTarifs=[...document.querySelectorAll('input[type=number]')].filter(i=>i.id!='hMontant').slice(0,4);
+casesTarifs.forEach((c,i)=>{if(!c.value)c.value=tarifsFV[i];});
+</script>
