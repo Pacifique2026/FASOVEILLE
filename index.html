@@ -130,4 +130,11 @@ finFV.textContent='🏁 Fin de garde';
 finFV.style.cssText='background:#128C7E;color:white;width:100%;padding:16px;font-size:18px;border:none;border-radius:12px;margin-top:12px';
 boutonsFV[2].parentNode.insertBefore(finFV,boutonsFV[2].nextSibling);
 finFV.onclick=function(){var d=new Date();var h=d.getHours();var m=d.getMinutes();if(m<10)m='0'+m;envoyerFV("Bonjour, c'est Pacifique de FasoVeille. Fin de garde à "+h+"h"+m+". Tout va bien, je vous laisse prendre le relais. Merci de votre confiance.")};
+</script><script>
+var patientFV=document.createElement('input');
+patientFV.placeholder='Nom du patient (ex : Maman Awa)';
+patientFV.style.cssText='width:100%;padding:14px;font-size:16px;border:1px solid #ccc;border-radius:12px;margin:12px 0;box-sizing:border-box';
+boutonsFV[0].parentNode.insertBefore(patientFV,boutonsFV[0]);
+var ancienEnvoyerFV=envoyerFV;
+envoyerFV=function(m){var nom=patientFV.value.trim();if(nom){m=m.replace('de FasoVeille','de FasoVeille pour la garde de '+nom)}ancienEnvoyerFV(m)};
 </script>
