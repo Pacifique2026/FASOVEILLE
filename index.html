@@ -111,3 +111,15 @@ boutonsFV[0].onclick=function(){envoyerFV("Bonjour, je suis Pacifique de FasoVei
 boutonsFV[2].onclick=function(){envoyerFV("ALERTE FasoVeille : merci de me rappeler rapidement au sujet de votre proche.")};
 boutonsFV[1].onclick=function(){function envoiCR(t){if(t)envoyerFV("Compte-rendu FasoVeille : "+t)}var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){envoiCR(prompt("Écris, ou dicte avec le micro du clavier :"));return;}var r=new R();r.lang='fr-FR';r.onstart=function(){boutonsFV[1].textContent="🎤 Je t'écoute... parle"};r.onresult=function(e){envoiCR(e.results[0][0].transcript)};r.onerror=function(e){boutonsFV[1].textContent="Compte-rendu (dictée)";envoiCR(prompt("Micro bloqué ("+e.error+"). Écris, ou dicte avec le micro du clavier :"))};r.start();};
 </script>
+<script>
+var zoneFV=document.createElement('div');
+zoneFV.innerHTML='<p><b>Numéro WhatsApp de la famille</b></p><input id="numFV" type="tel" placeholder="Ex : 70123456" style="width:90%;padding:12px;font-size:18px;border-radius:10px"><br><br><button id="saveFV">💾 Enregistrer le numéro</button><p id="etatFV"></p>';
+boutonsFV[0].parentNode.insertBefore(zoneFV,boutonsFV[0]);
+var champFV=document.getElementById('numFV');
+champFV.value=localStorage.getItem('fv_numero')||'';
+function envoyerFV(m){var n=(localStorage.getItem('fv_numero')||'').replace(/\D/g,'');if(n.length==8)n='226'+n;location.href=(n?'https://wa.me/'+n+'?text=':'https://api.whatsapp.com/send?text=')+encodeURIComponent(m);}
+document.getElementById('saveFV').onclick=function(){var n=champFV.value.replace(/\D/g,'');if(n.length==8)n='226'+n;localStorage.setItem('fv_numero',n);document.getElementById('etatFV').textContent='✅ Numéro enregistré : '+n;};
+boutonsFV[0].onclick=function(){envoyerFV("Bonjour, je suis Pacifique de FasoVeille. Je suis bien arrivé, la garde commence. Je veille.")};
+boutonsFV[2].onclick=function(){envoyerFV("ALERTE FasoVeille : merci de me rappeler rapidement au sujet de votre proche.")};
+boutonsFV[1].onclick=function(){function envoiCR(t){if(t)envoyerFV("Compte-rendu FasoVeille : "+t)}var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){envoiCR(prompt("Écris, ou dicte avec le micro du clavier :"));return;}var r=new R();r.lang='fr-FR';r.onstart=function(){boutonsFV[1].textContent="🎤 Je t'écoute... parle"};r.onresult=function(e){envoiCR(e.results[0][0].transcript)};r.onerror=function(e){boutonsFV[1].textContent="Dicter mon compte-rendu";envoiCR(prompt("Micro bloqué ("+e.error+"). Écris, ou dicte avec le micro du clavier :"))};r.start();};
+</script>
