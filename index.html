@@ -86,4 +86,9 @@ var s=document.createElement('select');s.innerHTML='<option>Formule Jour 12h</op
 </script></body>
 </html><script>
 function voir(id){document.querySelectorAll('.ecran').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block';}
+</script><script>
+let b=document.querySelectorAll('#garde button');
+b[0].onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent("Bonjour, je suis Pacifique de FasoVeille. Je suis bien arrivé à l'hôpital, la garde commence. Je veille."));
+b[2].onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent("ALERTE FasoVeille : je vous contacte au sujet de votre proche, merci de me rappeler rapidement."));
+b[1].onclick=()=>{let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Dictée non disponible sur ce navigateur");return;}let r=new R();r.lang='fr-FR';r.onresult=e=>{window.open('https://wa.me/?text='+encodeURIComponent("Compte-rendu FasoVeille : "+e.results[0][0].transcript));};r.start();};
 </script>
