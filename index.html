@@ -84,4 +84,6 @@ function envoyer(){var els=document.querySelectorAll('#famille input,#famille se
 </script><script>
 var s=document.createElement('select');s.innerHTML='<option>Formule Jour 12h</option><option>Formule Nuit 12h</option><option>Formule 24h</option>';s.style.cssText='width:100%;padding:14px;margin:8px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;background:white';var b=document.querySelector('#famille button');b.parentNode.insertBefore(s,b);
 </script></body>
-</html>
+</html><script>
+function voir(id){document.querySelectorAll('.ecran').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block';}
+</script>
