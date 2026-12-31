@@ -30,10 +30,10 @@ input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #
 </nav>
 
 
-<section id="famille" class="ecran actif">
-<div class="carte"><h2>Demander une garde</h2>
-<p>Garde de jour hôpital 12h : <b id="p1"></b> FCFA</p>
-<p>Garde de nuit hôpital 12h : <b id="p2"></b> FCFA</p>
+< section  id = "famille"  class = "écran actif" >
+< div  class = "carte" > < h2 > Demander une garde </ h2 >
+< p > Garde de jour hôpital 12h : < b  id = "p1" > </ b > FCFA </ p >
+< p > Garde de nuit hôpital 12h : < b  id = "p2" > </ b > FCFA </ p >
 <p>Garde 24h hôpital : <b id="p3"></b> FCFA</p>
 <p>Domicile journée : <b id="p4"></b> FCFA</p>
 <input placeholder="Nom de la famille">
@@ -204,4 +204,10 @@ var equipeFV=document.createElement('div');
 equipeFV.style.cssText='background:#064e3b;color:white;border-radius:16px;padding:16px;margin-bottom:12px;font-size:16px;line-height:1.8';
 equipeFV.innerHTML='👥 <b>Une équipe de gardes encadrée</b><br>Je suis le responsable du groupe : je passe superviser mes membres sur chaque garde.<br>📍 Déplacement dans toute la ville de Ouagadougou';
 confianceFV.after(equipeFV);
+</script>
+<script>
+var horairesFV=document.createElement('div');
+horairesFV.style.cssText='background:#fef3c7;border:2px solid #b45309;color:#92400e;text-align:center;border-radius:16px;padding:14px;margin-bottom:12px;font-size:18px;font-weight:bold';
+horairesFV.textContent='🕐 Disponible tous les jours, 24h sur 24';
+equipeFV.after(horairesFV);
 </script>
