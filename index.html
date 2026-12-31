@@ -138,3 +138,10 @@ boutonsFV[0].parentNode.insertBefore(patientFV,boutonsFV[0]);
 var ancienEnvoyerFV=envoyerFV;
 envoyerFV=function(m){var nom=patientFV.value.trim();if(nom){m=m.replace('de FasoVeille','de FasoVeille pour la garde de '+nom)}ancienEnvoyerFV(m)};
 </script>
+<script>
+var numeroInputFV=null;
+document.querySelectorAll('input').forEach(function(i){if(i!==patientFV&&(i.type==='tel'||i.placeholder.toLowerCase().includes('num')))numeroInputFV=i});
+if(numeroInputFV){var nFV=localStorage.getItem('fvNumero');if(nFV)numeroInputFV.value=nFV;numeroInputFV.addEventListener('input',function(){localStorage.setItem('fvNumero',numeroInputFV.value)})}
+var pFV=localStorage.getItem('fvPatient');if(pFV)patientFV.value=pFV;
+patientFV.addEventListener('input',function(){localStorage.setItem('fvPatient',patientFV.value)});
+</script>
