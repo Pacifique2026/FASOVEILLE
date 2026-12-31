@@ -145,3 +145,10 @@ if(numeroInputFV){var nFV=localStorage.getItem('fvNumero');if(nFV)numeroInputFV.
 var pFV=localStorage.getItem('fvPatient');if(pFV)patientFV.value=pFV;
 patientFV.addEventListener('input',function(){localStorage.setItem('fvPatient',patientFV.value)});
 </script>
+<script>
+var partageFV=document.createElement('button');
+partageFV.textContent='📲 Partager FasoVeille sur WhatsApp';
+partageFV.style.cssText='background:#25D366;color:white;width:100%;padding:16px;font-size:17px;border:none;border-radius:12px;margin-bottom:12px';
+document.getElementById('famille').prepend(partageFV);
+partageFV.onclick=function(){var texte="Bonjour, je vous recommande FasoVeille pour la garde de vos proches à l'hôpital ou à domicile à Ouagadougou. Commandez ici : "+location.href;window.open('https://wa.me/?text='+encodeURIComponent(texte))};
+</script>
