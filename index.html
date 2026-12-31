@@ -180,3 +180,11 @@ var tarifsFV=[5000,6000,10000,4000];
 var casesTarifs=[...document.querySelectorAll('input[type=number]')].filter(i=>i.id!='hMontant').slice(0,4);
 casesTarifs.forEach((c,i)=>{if(!c.value)c.value=tarifsFV[i];});
 </script>
+<script>
+document.addEventListener('click',function(e){
+if(e.target.textContent.trim()=='Admin'&&sessionStorage.getItem('fvAdmin')!='1'){
+var c=prompt('Code Admin FasoVeille :');
+if(c=='1992'){sessionStorage.setItem('fvAdmin','1');}
+else{e.stopPropagation();e.preventDefault();alert('Code incorrect');}
+}},true);
+</script>
