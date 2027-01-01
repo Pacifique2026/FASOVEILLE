@@ -220,7 +220,7 @@ const db = supabase.createClient('https://nfdfwoyjcnzmdpvpldqy.supabase.co','sb_
   var v=function(i){return c[i]?c[i].value.trim():'';};
   fetch(db.supabaseUrl+'/rest/v1/demandes',{
     method:'POST',keepalive:true,
-    headers:{'apikey':db.supabaseKey,'Authorization':'Bearer '+db.supabaseKey,'Content-Type':'application/json'},
+    headers:{'apikey':db.supabaseKey,'xAuthorization':'Bearer '+db.supabaseKey,'Content-Type':'application/json'},
     body:JSON.stringify({nom_representant:v(0),carte_identite:v(1),nom_patient:v(2),hopital_quartier:v(3),telephone:v(4),date_garde:v(5)||null,duree:v(6),formule:v(7),besoin:v(8)})
   });
 });
