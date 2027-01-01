@@ -1,4 +1,33 @@
 <script type="module">
+import{initializeApp,getApps,getApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getFirestore,collection,getDocs,query,orderBy}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const cfgFV={apiKey:"AIzaSyCh45lAVYm0vikahMsEOl0eoM0zsG8oq64",authDomain:"fasoveille.firebaseapp.com",projectId:"fasoveille",storageBucket:"fasoveille.firebasestorage.app",messagingSenderId:"1089040617211",appId:"1:1089040617211:web:5c4e8ad0b6ff4037d9aa5e"};
+const appA=getApps().length?getApp():initializeApp(cfgFV);
+const dbA=getFirestore(appA);
+let btn=document.createElement('button');
+btn.textContent='Admin';
+btn.style.cssText='position:fixed;top:8px;right:8px;z-index:99999;background:#0b3d2e;color:#fff;border:0;border-radius:20px;padding:8px 16px;font-weight:bold';
+document.body.appendChild(btn);
+btn.onclick=async function(){
+let code=prompt('Code secret Admin');
+if(code!=='1992'){alert('Code incorrect');return;}
+let panel=document.createElement('div');
+panel.style.cssText='position:fixed;inset:0;background:#fff;z-index:100000;overflow:auto;padding:16px;font-family:sans-serif';
+panel.innerHTML='<button onclick="this.parentNode.remove()" style="float:right;padding:8px 14px">Fermer</button><h2>Demandes reçues</h2><p>Chargement...</p>';
+document.body.appendChild(panel);
+try{
+let snap=await getDocs(query(collection(dbA,'demandes_familles'),orderBy('date','desc')));
+let html='<button onclick="this.parentNode.remove()" style="float:right;padding:8px 14px">Fermer</button><h2>Demandes reçues ('+snap.size+')</h2>';
+snap.forEach(function(d){
+let x=d.data();html+='<div style="border:1px solid #ccc;border-radius:10px;padding:12px;margin:10px 0">';
+if(x.date&&x.date.toDate)html+='<small>'+x.date.toDate().toLocaleString()+'</small><br>';
+for(let k in x.champs)html+='<b>'+k+' :</b> '+x.champs[k]+'<br>';
+html+='</div>';
+});
+panel.innerHTML=html;
+}catch(e){panel.innerHTML+='<p>Erreur : '+e.message+'</p>';}
+};
+</script><script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getFirestore,collection,addDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const appFV=initializeApp({apiKey:"AIzaSyCh45lAVYm0vikahMsEOl0eoM0zsG8oq64",authDomain:"fasoveille.firebaseapp.com",projectId:"fasoveille",storageBucket:"fasoveille.firebasestorage.app",messagingSenderId:"1089040617211",appId:"1:1089040617211:web:5c4e8ad0b6ff4037d9aa5e"});
