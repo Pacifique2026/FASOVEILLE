@@ -215,4 +215,13 @@ equipeFV.after(horairesFV);
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const db = supabase.createClient('https://nfdfwoyjcnzmdpvpldqy.supabase.co','sb_publishable_WwIONLRv5v-sNUIzahOmmQ_A9mNg5No');
+  document.querySelector('form').addEventListener('submit',function(){
+  var c=this.querySelectorAll('input,select,textarea');
+  var v=function(i){return c[i]?c[i].value.trim():'';};
+  fetch(db.supabaseUrl+'/rest/v1/demandes',{
+    method:'POST',keepalive:true,
+    headers:{'apikey':db.supabaseKey,'Authorization':'Bearer '+db.supabaseKey,'Content-Type':'application/json'},
+    body:JSON.stringify({nom_representant:v(0),carte_identite:v(1),nom_patient:v(2),hopital_quartier:v(3),telephone:v(4),date_garde:v(5)||null,duree:v(6),formule:v(7),besoin:v(8)})
+  });
+});
 </script>
