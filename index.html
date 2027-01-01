@@ -6,7 +6,7 @@ const appA=getApps().length?getApp():initializeApp(cfgFV);
 const dbA=getFirestore(appA);
 let btn=document.createElement('button');
 btn.textContent='Admin';
-btn.style.cssText='position:fixed;top:8px;right:8px;z-index:99999;background:#0b3d2e;color:#fff;border:0;border-radius:20px;padding:8px 16px;font-weight:bold';
+btn.style.cssText='position:fixed;top:8px;right:8px;z-index:99999;background:#0b3d2e;color:#fff;border:0;border-radius:20px;padding:8px 16px;font-weight:bold;width:auto;pointer-events:auto';
 document.body.appendChild(btn);
 btn.onclick=async function(){
 let code=prompt('Code secret Admin');
